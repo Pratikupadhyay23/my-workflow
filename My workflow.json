@@ -1,0 +1,228 @@
+
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "331d839f-2083-4254-891b-bbaff46a2387",
+      "name": "When chat message received",
+      "webhookId": "b20a063d-9bf6-4a7b-a6da-663982c1418c"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "5020b68e-2234-4737-810b-4f9f48df04db",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        80,
+        208
+      ],
+      "id": "3ab48b87-f94e-484a-8a6e-a4ee9af4a8f6",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 50
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        224,
+        208
+      ],
+      "id": "98f8a17b-3e6d-460e-b833-f6a33cf4aa6c",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1ngQi7Ru-8XDPr84lVxdmmq7pBRgI_MxreMhmglRpvok",
+          "mode": "list",
+          "cachedResultName": "pratikloan",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ngQi7Ru-8XDPr84lVxdmmq7pBRgI_MxreMhmglRpvok/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1285949894,
+          "mode": "list",
+          "cachedResultName": "Sheet2",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ngQi7Ru-8XDPr84lVxdmmq7pBRgI_MxreMhmglRpvok/edit#gid=1285949894"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        368,
+        208
+      ],
+      "id": "7c69bb1b-e8c9-4470-a51f-fb1584ab97aa",
+      "name": "pony23",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "8xRUOCoEy3gWUiKB",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1ngQi7Ru-8XDPr84lVxdmmq7pBRgI_MxreMhmglRpvok",
+          "mode": "list",
+          "cachedResultName": "pratikloan",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ngQi7Ru-8XDPr84lVxdmmq7pBRgI_MxreMhmglRpvok/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ngQi7Ru-8XDPr84lVxdmmq7pBRgI_MxreMhmglRpvok/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        464,
+        224
+      ],
+      "id": "483bb24c-ccd3-4e0b-a89b-61279abf55a6",
+      "name": "pratik23",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "8xRUOCoEy3gWUiKB",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        560,
+        0
+      ],
+      "id": "4cb46282-99e3-47a9-bfb8-3f1b4d3e5378",
+      "name": "Send message",
+      "webhookId": "63b1c60c-b71f-45ef-8c39-9e61d2b83ff8"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "pony23": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "pratik23": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "a4cf153d-0eb8-4c9f-b614-d4e8e517c75e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "6102f760cfd600401590628013a673494fea5a59277c35c1e48d4ca51f201fa6"
+  },
+  "id": "JIuii0TmA41lMRmm",
+  "tags": []
+}
